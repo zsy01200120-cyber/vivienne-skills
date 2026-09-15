@@ -1,0 +1,30 @@
+product_id: null
+product_name: null
+product_problem: null
+target_users: []
+channels: []
+platforms: []
+stage_goal: null
+funnel: []
+core_value_event: null
+success_criteria:
+  metric: null
+  target: null
+  observation_window: null
+  business_basis: null
+identity:
+  canonical_key: null
+  mappings: []
+metrics: []
+known_incidents: []
+timezone: null
+report:
+  language: zh-CN
+  audience: 运营负责人
+  cadence: on-demand
+  max_actions: 3
+definition_version: 1
+effective_from: null
+field_status: {}
+# field_status 按字段保存 confirmed / proposed / unknown；null 表示未知而不是零。
+# known_incidents 记录时间、影响端及环节、修复时间与确认来源。

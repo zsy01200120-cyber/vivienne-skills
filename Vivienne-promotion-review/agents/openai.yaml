@@ -1,0 +1,4 @@
+interface:
+  display_name: "产品推广数据复盘"
+  short_description: "配置产品与指标口径，整理推广数据，通过证据检查生成日报、周报和阶段报告"
+  default_prompt: "使用 $promotion-review 开始推广复盘，读取已有产品档案或引导我配置产品，再整理数据并生成报告。"
