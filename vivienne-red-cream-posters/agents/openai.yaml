@@ -1,0 +1,7 @@
+interface:
+  display_name: "Vivienne Red Cream Posters"
+  short_description: "Create images with the Vivienne Red Cream Posters template"
+  icon_large: "./assets/preview.png"
+  default_prompt: "Use $artifact-template-vivienne-red-cream-posters to create an image with this template."
+policy:
+  allow_implicit_invocation: true
