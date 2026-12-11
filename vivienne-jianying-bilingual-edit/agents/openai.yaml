@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vivienne 横版双语口播剪辑"
+  short_description: "制作横版中英双轨白字幕，搭配随讲关键词与渐变衬底，交付可编辑剪映草稿"
+  default_prompt: "使用 $vivienne-jianying-bilingual-edit，按我的横版双语样式剪辑并包装这条口播。"
