@@ -35,7 +35,19 @@ import urllib.error
 HERE = os.path.dirname(os.path.abspath(__file__))
 FIELDS_JSON = os.path.join(HERE, "schema", "fields.json")
 WFS_JSON = os.path.join(HERE, "schema", "workflows.json")
-CRED_FILE = os.environ.get("FEISHU_APP_FILE", "/tmp/feishu_app.txt")
+def _resolve_cred_file():
+    """凭证文件位置：环境变量 > ~/.workbuddy/secrets/ > /tmp（兼容老机器）"""
+    env = os.environ.get("FEISHU_APP_FILE")
+    if env:
+        return env
+    for p in (os.path.expanduser("~/.workbuddy/secrets/feishu_app.txt"),
+              "/tmp/feishu_app.txt"):
+        if os.path.exists(p):
+            return p
+    return os.path.expanduser("~/.workbuddy/secrets/feishu_app.txt")
+
+
+CRED_FILE = _resolve_cred_file()
 BASE = "https://open.feishu.cn"
 
 C_OK, C_WARN, C_ERR, C_DIM, C_END = "\033[32m", "\033[33m", "\033[31m", "\033[2m", "\033[0m"

@@ -344,5 +344,58 @@
   "name": "发布人",
   "type": "user",
   "multiple": false
+ },
+ {
+  "name": "阅读次数",
+  "type": "number",
+  "description": "公众号「内容分析」的阅读量。只统计发文后 30 天",
+  "style": {
+   "format": "0"
+  }
+ },
+ {
+  "name": "阅读人数",
+  "type": "number",
+  "description": "阅读人数，与阅读次数不同口径，分开存",
+  "style": {
+   "format": "0"
+  }
+ },
+ {
+  "name": "在看",
+  "type": "number",
+  "style": {
+   "format": "0"
+  }
+ },
+ {
+  "name": "点赞",
+  "type": "number",
+  "style": {
+   "format": "0"
+  }
+ },
+ {
+  "name": "分享",
+  "type": "number",
+  "description": "导出列是「分享人数」则存人数，是「分享次数」则存次数，看导出表列名",
+  "style": {
+   "format": "0"
+  }
+ },
+ {
+  "name": "收藏",
+  "type": "number",
+  "style": {
+   "format": "0"
+  }
+ },
+ {
+  "name": "数据采集时间",
+  "type": "datetime",
+  "description": "由 import_stats.py 写入：这批数据是从哪一天的导出表来的",
+  "style": {
+   "format": "yyyy-MM-dd HH:mm"
+  }
  }
 ]

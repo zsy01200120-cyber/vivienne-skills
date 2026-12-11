@@ -1747,6 +1747,17 @@
          "value_type": "option"
         }
        ]
+      },
+      {
+       "field_name": "当前环节",
+       "value": [
+        {
+         "value": {
+          "name": "待发布"
+         },
+         "value_type": "option"
+        }
+       ]
       }
      ],
      "filter_info": null,
@@ -1758,7 +1769,7 @@
     },
     "id": "s_pass",
     "next": "s_pass_notify",
-    "title": "状态置为待发布",
+    "title": "状态与环节置为待发布",
     "type": "SetRecordAction"
    },
    {
