@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vivienne 横版主题卡包装"
+  short_description: "气口精剪、主题同步卡片与剪映导入"
+  default_prompt: "使用 $vivienne-topic-cards-landscape 先精剪气口与重说，再制作主题卡包装并导入剪映。"
+policy:
+  allow_implicit_invocation: true
