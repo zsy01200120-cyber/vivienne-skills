@@ -1,0 +1,17 @@
+{
+  "reference": "~/Movies/你的参考草稿/draft_info.json",
+  "font": "~/Fonts/SourceHanSerifCN-Bold.otf",
+  "draft_root": "~/Movies/JianyingPro/User Data/Projects/com.lveditor.draft",
+  "subtitle_y": -0.38,
+  "sounds": {
+    "打响指声": {
+      "path": "~/音效/打响指声.wav",
+      "audible_onset_s": 0.0
+    }
+  },
+  "animations": {
+    "发光汇聚": {
+      "path": "~/剪映资源/发光汇聚"
+    }
+  }
+}
