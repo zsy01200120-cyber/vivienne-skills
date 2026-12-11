@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vivi 抖音选题雷达"
+  short_description: "结合知识库博主逐字稿与同视频评论，交付适合自己账号的选题和原文观点参考"
+  default_prompt: "使用 $vivi-douyin-radar，分析库里博主近一周内容，给我10个选题，按选题＋观点参考输出。"
+policy:
+  allow_implicit_invocation: true
