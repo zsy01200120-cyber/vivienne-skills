@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vivienne业务观点文案"
+  short_description: "把业务资料转成面向企业主的选题与口播，并按本人反馈持续改稿"
+  default_prompt: "使用 $vivienne-business-content，结合我的当前定位，把这份资料提炼成有主张、有场景的选题，选定后扩写口播。"

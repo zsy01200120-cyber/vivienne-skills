@@ -1,0 +1,14 @@
+{
+  "id": "vivienne-business-content",
+  "version": "0.1.0",
+  "created": "2026-11-19",
+  "status": "初版已打包；四篇历史稿已确认待拍；两条新选题方向已认可；新扩写与工作台集成待验证",
+  "files": {
+    "SKILL.md": "96b6c86871016536fc87734b0fc5641ff96eefd4dc9fe4dcb6f279de3999eaac",
+    "agents/openai.yaml": "77124f29d9accce3b07273c24d5542c6890cc72c3009e6995c54d202827b11a6",
+    "references/examples.md": "b5416a010a0655ba6244ba1c2aa6055115bf232c83b17fe59e4288cfde175088",
+    "references/feedback.md": "e27675fab14a78792da83f766e18b7fec532d951a78de4b9f81073dbe2b25efe",
+    "references/positioning.md": "2b6cb7dc609d4678a0b2a2749f83a0c007a6780f0f78cd03681a042bd4320d2e",
+    "references/workbench.md": "c1878e4a5047074ea8c9f9b94df4c5284707f6242300685889a26c1390dbe14f"
+  }
+}
