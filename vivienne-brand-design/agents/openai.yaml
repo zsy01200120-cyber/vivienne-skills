@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vivienne 清新撞色设计"
+  short_description: "沿用已确认的荧光黄绿、米白与近黑视觉，适配手册、海报、演示和网页"
+  default_prompt: "用 $vivienne-brand-design 为这次内容设计版式，沿用 Vivi 清新撞色风格，保留我的内容和交付要求。"
+policy:
+  allow_implicit_invocation: true
