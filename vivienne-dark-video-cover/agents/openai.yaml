@@ -1,4 +1,4 @@
 interface:
-  display_name: "Vivienne 三行暗色真人封面"
-  short_description: "从视频选自然原帧，制作三行白色宋体、人物略放大压暗的3:4封面"
-  default_prompt: "使用 $vivienne-dark-video-cover，按保存的参考图为这条视频选帧制作三行暗色真人封面，保留我指定的标题。"
+  display_name: "Vivienne 暗色真人封面"
+  short_description: "从视频选自然原帧，制作自适应两行或三行白色宋体、人物略放大压暗的3:4封面"
+  default_prompt: "使用 $vivienne-dark-video-cover，按保存的参考图为这条视频选帧制作暗色真人封面，按标题选两行或三行，两行合适不强拆三行，保留我指定的标题。"
