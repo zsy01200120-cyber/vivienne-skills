@@ -1,0 +1,4 @@
+interface:
+  display_name: "冷白斜俯拍换款"
+  short_description: "用新款商品图制作冷白斜俯拍、转靴卡点和十六景定格穿搭片"
+  default_prompt: "用 $vivienne-fashion-lookbook 把这款衣服做成冷白斜俯拍穿搭片，先核对版型与预算。"
