@@ -45,7 +45,8 @@ def validate(plan, root):
 
     try:
         require(plan['schema_version'] == 1, 'unsupported schema_version')
-        fps = float(Fraction(str(plan['fps'])))
+        fps_ratio = Fraction(str(plan['fps']))
+        fps = float(fps_ratio)
         require(math.isfinite(fps) and fps > 0, 'fps must be positive')
         duration = frame(plan['duration_frames'])
         require(duration > 0, 'duration must be positive')
@@ -77,6 +78,11 @@ def validate(plan, root):
             require(start < end <= duration, f'{sid}: invalid output interval')
             require(abs((src_out - src_in) * fps - (end - start)) <= 1.001,
                     f'{sid}: source/output duration mismatch (only 1x speed supported)')
+            if 0 < end - start and 3 * (end - start) < fps_ratio:
+                warnings.append(
+                    f'{sid}: short segment ({end - start} frames, output [{start}, {end}), '
+                    f'source {src_in:.6f}–{src_out:.6f}s); review cut context before trimming'
+                )
             indexed[sid] = segment
             cursor = end
         except (KeyError, TypeError, ValueError) as exc:
