@@ -1,0 +1,4 @@
+interface:
+  display_name: "Remotion 剪映口播包装"
+  short_description: "把口播视频制作成科技动效并生成带可编辑字幕的剪映草稿"
+  default_prompt: "Use $remotion-jianying-packager to package this talking-head video with Remotion motion graphics and save a new editable Jianying draft."
