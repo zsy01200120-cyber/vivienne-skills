@@ -2,7 +2,7 @@
 name: vivienne-jianying-dialogue-edit
 description: 按Vivienne确认风格，将单人口播或双人对话原视频剪成可编辑剪映草稿；处理重说、气口、黄色重点字幕、收藏音效、字幕动画及同步放大，先交预备效果分镜，确认后制作，支持试剪、完整剪辑和修订。
 metadata:
-  version: "4.10"
+  version: "4.11"
 ---
 
 # Vivienne 剪映口播剪辑
