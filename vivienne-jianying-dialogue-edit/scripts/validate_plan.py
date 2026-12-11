@@ -9,6 +9,9 @@ from pathlib import Path
 
 def validate(plan, root):
     errors, warnings = [], []
+    if not isinstance(plan, dict):
+        return {'scope': 'plan_only', 'errors': ['plan must be an object'],
+                'native_preview': 'unverified', 'audio_review': 'unverified'}
     report = {'scope': 'plan_only', 'errors': errors, 'warnings': warnings,
               'native_preview': 'unverified', 'audio_review': 'unverified'}
 
@@ -124,6 +127,8 @@ def validate(plan, root):
                 end = frame(animation['end_frame'])
                 require(abs(start - target) <= 1, f'{eid}: animation onset differs by >1 frame')
                 require(sub_start <= start < end < sub_end, f'{eid}: animation leaves no stable reading interval')
+                require(sub_end - end >= math.ceil(0.4 * fps),
+                        f'{eid}: animation stable reading interval below 0.4 seconds')
             zoom = event['zoom']
             if zoom is not None:
                 mode = zoom['mode']
