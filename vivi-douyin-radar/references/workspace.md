@@ -7,11 +7,11 @@
 - 知识库根目录：/path/to/home/Documents/My Knowledge Base/My Knowledge Base
 - 知识库规则：根目录下 schema/rules/AGENTS.md、schema/rules/SCHEMA.md；子目录规则也须遵守。
 - 已有博主文稿：raw/resources/得到大脑/知识博主/；raw只读。
-- 项目索引及指定博主池：wiki/projects/Vivienne/抖音对标雷达/抖音对标雷达.md；对应博主-*.md。
+- 项目索引及指定博主池：wiki/projects/Vivienne/短视频选题/抖音对标雷达/抖音对标雷达.md；对应博主资料/博主-*.md。
 - 当前账号定位：wiki/projects/Vivienne/Vivienne.md。
-- 表达偏好：wiki/projects/Vivienne/Vivienne表达体系.md。
-- 已有稿件/制作状态：wiki/projects/Vivienne/逐字稿装配/逐字稿装配索引.md。
-- 项目输出：wiki/projects/Vivienne/抖音对标雷达/；证据在其 数据/ 子目录。
+- 表达偏好：wiki/projects/Vivienne/短视频文案/表达体系（wiki）/Vivienne表达体系.md。
+- 已有稿件/制作状态：wiki/projects/Vivienne/短视频文案/脚本索引.md。
+- 项目输出：wiki/projects/Vivienne/短视频选题/抖音对标雷达/；证据在其 数据/ 子目录。
 - 原始后台导出：/path/to/home/Downloads/数据表现_短视频全量指标.xlsx。
 - 后台分析缓存：~/.local/share/vivi-douyin-radar/runs/2026-09-10-vivienne-baseline/backend_metrics.json；对应 report-backend.md。历史快照不能当今天的表现。
 - 历史选题及反馈：~/.local/share/vivi-douyin-radar/topics.json；个人资料缓存 profile.json。最新明确的用户定位优先，缓存不覆盖原始定位。
