@@ -1,0 +1,4 @@
+interface:
+  display_name: "寻找抖音达人"
+  short_description: "筛选活跃抖音达人、核验公开商务联系方式并生成可执行建联清单"
+  default_prompt: "Use $find-douyin-creators to find and verify active Douyin creators for my product, classify their outreach angles, and deliver a source-backed list."
