@@ -1,0 +1,348 @@
+[
+ {
+  "name": "稿件标题",
+  "type": "text",
+  "description": "一篇稿件一行。建议写成「日期-标题」，方便和飞书文档名对上",
+  "style": {
+   "type": "plain"
+  }
+ },
+ {
+  "name": "稿号",
+  "type": "auto_number",
+  "style": {
+   "rules": [
+    {
+     "text": "GW-",
+     "type": "text"
+    },
+    {
+     "date_format": "yyyyMMdd",
+     "type": "created_time"
+    },
+    {
+     "length": 3,
+     "type": "incremental_number"
+    }
+   ]
+  }
+ },
+ {
+  "name": "稿件类型",
+  "type": "select",
+  "multiple": false,
+  "options": [
+   {
+    "name": "干货方法",
+    "hue": "Blue",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "观点评论",
+    "hue": "Purple",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "案例复盘",
+    "hue": "Green",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "活动通知",
+    "hue": "Orange",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "转载",
+    "hue": "Gray",
+    "lightness": "Lighter"
+   }
+  ]
+ },
+ {
+  "name": "发起人",
+  "type": "user",
+  "multiple": false
+ },
+ {
+  "name": "原文链接（飞书文档）",
+  "type": "text",
+  "description": "发起人粘贴飞书文档链接。原稿只维护这一个链接，不要复制多份",
+  "style": {
+   "type": "url"
+  }
+ },
+ {
+  "name": "计划发布日",
+  "type": "datetime",
+  "style": {
+   "format": "yyyy-MM-dd"
+  }
+ },
+ {
+  "name": "审核截止",
+  "type": "datetime",
+  "description": "截止日（该日 24:00 前）。每到新节点自动重置为次日，即每个审核节点 1 天窗口",
+  "style": {
+   "format": "yyyy-MM-dd"
+  }
+ },
+ {
+  "name": "提交时间",
+  "type": "datetime",
+  "style": {
+   "format": "yyyy-MM-dd HH:mm"
+  },
+  "default_value": {
+   "$slot": "record_created_time"
+  }
+ },
+ {
+  "name": "当前状态",
+  "type": "select",
+  "multiple": false,
+  "options": [
+   {
+    "name": "待审核",
+    "hue": "Orange",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "审核中",
+    "hue": "Blue",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "待修改",
+    "hue": "Red",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "待发布",
+    "hue": "Purple",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "已发布",
+    "hue": "Green",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "已归档",
+    "hue": "Gray",
+    "lightness": "Lighter"
+   }
+  ],
+  "default_value": [
+   "待审核"
+  ]
+ },
+ {
+  "name": "当前环节",
+  "type": "select",
+  "description": "由流程自动流转：点通过即推进到下一环节，驳回退回作者",
+  "multiple": false,
+  "options": [
+   {
+    "name": "待一审",
+    "hue": "Blue",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "待二审",
+    "hue": "Purple",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "待三审",
+    "hue": "Orange",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "待发布",
+    "hue": "Green",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "退回作者",
+    "hue": "Red",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "已发布"
+   }
+  ]
+ },
+ {
+  "name": "一审人",
+  "type": "user",
+  "multiple": false
+ },
+ {
+  "name": "二审人",
+  "type": "user",
+  "multiple": false
+ },
+ {
+  "name": "三审人",
+  "type": "user",
+  "multiple": false
+ },
+ {
+  "name": "一审结论",
+  "type": "select",
+  "multiple": false,
+  "options": [
+   {
+    "name": "通过",
+    "hue": "Green",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "需修改",
+    "hue": "Orange",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "不通过",
+    "hue": "Red",
+    "lightness": "Lighter"
+   }
+  ]
+ },
+ {
+  "name": "二审结论",
+  "type": "select",
+  "multiple": false,
+  "options": [
+   {
+    "name": "通过",
+    "hue": "Green",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "需修改",
+    "hue": "Orange",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "不通过",
+    "hue": "Red",
+    "lightness": "Lighter"
+   }
+  ]
+ },
+ {
+  "name": "三审结论",
+  "type": "select",
+  "multiple": false,
+  "options": [
+   {
+    "name": "通过",
+    "hue": "Green",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "需修改",
+    "hue": "Orange",
+    "lightness": "Lighter"
+   },
+   {
+    "name": "不通过",
+    "hue": "Red",
+    "lightness": "Lighter"
+   }
+  ]
+ },
+ {
+  "name": "一审意见",
+  "type": "text",
+  "description": "改哪里、改成什么、为什么，一条一句",
+  "style": {
+   "type": "plain"
+  }
+ },
+ {
+  "name": "二审意见",
+  "type": "text",
+  "style": {
+   "type": "plain"
+  }
+ },
+ {
+  "name": "三审意见",
+  "type": "text",
+  "style": {
+   "type": "plain"
+  }
+ },
+ {
+  "name": "一审修订版",
+  "type": "text",
+  "description": "审核人改完另存的飞书文档链接；原文不动",
+  "style": {
+   "type": "url"
+  }
+ },
+ {
+  "name": "二审修订版",
+  "type": "text",
+  "style": {
+   "type": "url"
+  }
+ },
+ {
+  "name": "三审修订版",
+  "type": "text",
+  "style": {
+   "type": "url"
+  }
+ },
+ {
+  "name": "会签结果",
+  "type": "formula",
+  "expression": "IF(AND([一审结论]=\"通过\",[二审结论]=\"通过\",[三审结论]=\"通过\"),\"全票通过\",IF(OR([一审结论]=\"不通过\",[二审结论]=\"不通过\",[三审结论]=\"不通过\"),\"有否决\",IF(OR([一审结论]=\"需修改\",[二审结论]=\"需修改\",[三审结论]=\"需修改\"),\"有待修改\",IF(COUNTA([一审结论],[二审结论],[三审结论])=0,\"未开始\",\"审核中\"))))"
+ },
+ {
+  "name": "修改要点汇总",
+  "type": "formula",
+  "expression": "IF(ISBLANK([一审意见])&&ISBLANK([二审意见])&&ISBLANK([三审意见]),\"\",\"一审：\"&IFBLANK([一审意见],\"无\")&CHAR(10)&\"二审：\"&IFBLANK([二审意见],\"无\")&CHAR(10)&\"三审：\"&IFBLANK([三审意见],\"无\"))"
+ },
+ {
+  "name": "实际发布时间",
+  "type": "datetime",
+  "style": {
+   "format": "yyyy-MM-dd HH:mm"
+  }
+ },
+ {
+  "name": "审核用时（小时）",
+  "type": "formula",
+  "expression": "IF(ISBLANK([实际发布时间]),\"\",ROUND(([实际发布时间]-[提交时间])*24,1))"
+ },
+ {
+  "name": "成品链接（公众号）",
+  "type": "text",
+  "description": "最后一个人发布后手动回填公众号文章链接",
+  "style": {
+   "type": "url"
+  }
+ },
+ {
+  "name": "原文URL",
+  "type": "formula",
+  "description": "隐藏列。从原文链接里取出裸 URL，卡片点通过时用它填修订版",
+  "expression": "[原文链接（飞书文档）].link"
+ },
+ {
+  "name": "记录链接",
+  "type": "formula",
+  "description": "隐藏列。卡片「填意见」按钮用它跳转到本行，换企业部署要把域名/base/table 换成自己的",
+  "expression": "\"https://YOUR_TENANT.feishu.cn/base/YOUR_BASE_TOKEN?table=YOUR_TABLE_ID&record=\"&RECORD_ID()"
+ },
+ {
+  "name": "发布人",
+  "type": "user",
+  "multiple": false
+ }
+]

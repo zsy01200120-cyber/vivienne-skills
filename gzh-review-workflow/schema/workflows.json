@@ -1,0 +1,1958 @@
+[
+ {
+  "key": "01_新建稿件",
+  "title": "WF1 新建稿件→置为审核中并进入待一审",
+  "status": "enabled",
+  "steps": [
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "table_name": "稿件审核",
+     "trigger_control_list": [
+      "pasteUpdate",
+      "automationBatchUpdate",
+      "appendImport",
+      "openAPIBatchUpdate"
+     ],
+     "watched_field_name": "稿件标题"
+    },
+    "id": "s_trig",
+    "next": "s_mark",
+    "title": "新增稿件时触发",
+    "type": "AddRecordTrigger"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "当前状态",
+       "value": [
+        {
+         "value_type": "option",
+         "value": {
+          "name": "审核中"
+         }
+        }
+       ]
+      },
+      {
+       "field_name": "当前环节",
+       "value": [
+        {
+         "value_type": "option",
+         "value": {
+          "name": "待一审"
+         }
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_mark",
+    "next": null,
+    "title": "状态置为审核中，并进入待一审",
+    "type": "SetRecordAction"
+   }
+  ]
+ },
+ {
+  "key": "02_环节通知",
+  "title": "审稿环节自动通知（待一审→待二审→待三审）",
+  "status": "enabled",
+  "steps": [
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_watch_info": [
+      {
+       "field_name": "当前环节"
+      }
+     ],
+     "table_name": "稿件审核",
+     "trigger_control_list": [
+      "pasteUpdate",
+      "automationBatchUpdate",
+      "appendImport",
+      "openAPIBatchUpdate"
+     ]
+    },
+    "id": "s_trig",
+    "next": "s_switch",
+    "title": "当前环节变化时触发",
+    "type": "SetRecordTrigger"
+   },
+   {
+    "children": {
+     "links": [
+      {
+       "desc": "待一审",
+       "kind": "case",
+       "label": "branch_1",
+       "to": "s_dl1"
+      },
+      {
+       "desc": "待二审",
+       "kind": "case",
+       "label": "branch_2",
+       "to": "s_dl2"
+      },
+      {
+       "desc": "待三审",
+       "kind": "case",
+       "label": "branch_3",
+       "to": "s_dl3"
+      },
+      {
+       "desc": "退回作者",
+       "kind": "case",
+       "label": "branch_4",
+       "to": "s_back"
+      },
+      {
+       "desc": "其他",
+       "kind": "case",
+       "label": "branch_5",
+       "to": "s_noop"
+      },
+      {
+       "desc": "默认分支",
+       "kind": "case",
+       "label": "default",
+       "to": ""
+      }
+     ]
+    },
+    "data": {
+     "child_branch_list": [
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "待一审"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "待一审"
+      },
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "待二审"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "待二审"
+      },
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "待三审"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "待三审"
+      },
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "退回作者"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "退回作者"
+      },
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "待发布"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "其他"
+      }
+     ],
+     "mode": "exclusive",
+     "no_match_action": "classifyToOther"
+    },
+    "id": "s_switch",
+    "title": "按当前环节分流",
+    "type": "SwitchBranch"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "审核截止",
+       "value": [
+        {
+         "value": "tomorrow",
+         "value_type": "date"
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_dl1",
+    "next": "s_msg1",
+    "title": "截止时间重置为明天（本节点 1 天窗口）",
+    "type": "SetRecordAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "btn_list": [
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.@原文链接（飞书文档）",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "去审稿"
+      },
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.@记录链接",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "填意见"
+      },
+      {
+       "btn_action": "setRecord",
+       "record_values": [
+        {
+         "field_name": "一审结论",
+         "value": [
+          {
+           "value": {
+            "name": "通过"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前环节",
+         "value": [
+          {
+           "value": {
+            "name": "待二审"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前状态",
+         "value": [
+          {
+           "value": {
+            "name": "审核中"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "一审修订版",
+         "value": [
+          {
+           "value": {
+            "link": {
+             "value": "$.s_trig.@原文URL",
+             "value_type": "ref"
+            },
+            "text": [
+             {
+              "value": "修订版",
+              "value_type": "text"
+             }
+            ]
+           },
+           "value_type": "link"
+          }
+         ]
+        }
+       ],
+       "style": "default",
+       "text": "通过"
+      },
+      {
+       "btn_action": "setRecord",
+       "record_values": [
+        {
+         "field_name": "一审结论",
+         "value": [
+          {
+           "value": {
+            "name": "需修改"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前环节",
+         "value": [
+          {
+           "value": {
+            "name": "退回作者"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前状态",
+         "value": [
+          {
+           "value": {
+            "name": "待修改"
+           },
+           "value_type": "option"
+          }
+         ]
+        }
+       ],
+       "style": "default",
+       "text": "驳回"
+      }
+     ],
+     "button_config": {
+      "mutual_exclusion": false,
+      "not_repeat_click_mode": "AllUser"
+     },
+     "content": [
+      {
+       "value": "文章：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@稿件标题",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n稿件：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@原文链接（飞书文档）",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n截止：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@审核截止",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n第一步「去审稿」打开文档改；第二步点「填意见」在表格里写一句改了什么；第三步回来点「通过」。点「驳回」会自动退回上一环节。",
+       "value_type": "text"
+      }
+     ],
+     "content_type": "plain_text",
+     "receiver": [
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@一审人",
+       "value_type": "ref"
+      }
+     ],
+     "send_to_everyone": false,
+     "title": [
+      {
+       "value": "【公众号审稿·待一审】待处理",
+       "value_type": "text"
+      }
+     ],
+     "title_template_color": "purple"
+    },
+    "id": "s_msg1",
+    "title": "通知待一审审核人",
+    "type": "LarkMessageAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "审核截止",
+       "value": [
+        {
+         "value": "tomorrow",
+         "value_type": "date"
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_dl2",
+    "next": "s_msg2",
+    "title": "截止时间重置为明天（本节点 1 天窗口）",
+    "type": "SetRecordAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "btn_list": [
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.@原文链接（飞书文档）",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "去审稿"
+      },
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.@记录链接",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "填意见"
+      },
+      {
+       "btn_action": "setRecord",
+       "record_values": [
+        {
+         "field_name": "二审结论",
+         "value": [
+          {
+           "value": {
+            "name": "通过"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前环节",
+         "value": [
+          {
+           "value": {
+            "name": "待三审"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前状态",
+         "value": [
+          {
+           "value": {
+            "name": "审核中"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "二审修订版",
+         "value": [
+          {
+           "value": {
+            "link": {
+             "value": "$.s_trig.@原文URL",
+             "value_type": "ref"
+            },
+            "text": [
+             {
+              "value": "修订版",
+              "value_type": "text"
+             }
+            ]
+           },
+           "value_type": "link"
+          }
+         ]
+        }
+       ],
+       "style": "default",
+       "text": "通过"
+      },
+      {
+       "btn_action": "setRecord",
+       "record_values": [
+        {
+         "field_name": "二审结论",
+         "value": [
+          {
+           "value": {
+            "name": "需修改"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前环节",
+         "value": [
+          {
+           "value": {
+            "name": "待一审"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前状态",
+         "value": [
+          {
+           "value": {
+            "name": "审核中"
+           },
+           "value_type": "option"
+          }
+         ]
+        }
+       ],
+       "style": "default",
+       "text": "驳回"
+      }
+     ],
+     "button_config": {
+      "mutual_exclusion": false,
+      "not_repeat_click_mode": "AllUser"
+     },
+     "content": [
+      {
+       "value": "文章：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@稿件标题",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n稿件：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@原文链接（飞书文档）",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n截止：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@审核截止",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n第一步「去审稿」打开文档改；第二步点「填意见」在表格里写一句改了什么；第三步回来点「通过」。点「驳回」会自动退回上一环节。",
+       "value_type": "text"
+      }
+     ],
+     "content_type": "plain_text",
+     "receiver": [
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@二审人",
+       "value_type": "ref"
+      }
+     ],
+     "send_to_everyone": false,
+     "title": [
+      {
+       "value": "【公众号审稿·待二审】待处理",
+       "value_type": "text"
+      }
+     ],
+     "title_template_color": "purple"
+    },
+    "id": "s_msg2",
+    "title": "通知待二审审核人",
+    "type": "LarkMessageAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "审核截止",
+       "value": [
+        {
+         "value": "tomorrow",
+         "value_type": "date"
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_dl3",
+    "next": "s_msg3",
+    "title": "截止时间重置为明天（本节点 1 天窗口）",
+    "type": "SetRecordAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "btn_list": [
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.@原文链接（飞书文档）",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "去审稿"
+      },
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.@记录链接",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "填意见"
+      },
+      {
+       "btn_action": "setRecord",
+       "record_values": [
+        {
+         "field_name": "三审结论",
+         "value": [
+          {
+           "value": {
+            "name": "通过"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前环节",
+         "value": [
+          {
+           "value": {
+            "name": "待发布"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前状态",
+         "value": [
+          {
+           "value": {
+            "name": "待发布"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "三审修订版",
+         "value": [
+          {
+           "value": {
+            "link": {
+             "value": "$.s_trig.@原文URL",
+             "value_type": "ref"
+            },
+            "text": [
+             {
+              "value": "修订版",
+              "value_type": "text"
+             }
+            ]
+           },
+           "value_type": "link"
+          }
+         ]
+        }
+       ],
+       "style": "default",
+       "text": "通过"
+      },
+      {
+       "btn_action": "setRecord",
+       "record_values": [
+        {
+         "field_name": "三审结论",
+         "value": [
+          {
+           "value": {
+            "name": "需修改"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前环节",
+         "value": [
+          {
+           "value": {
+            "name": "待二审"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前状态",
+         "value": [
+          {
+           "value": {
+            "name": "审核中"
+           },
+           "value_type": "option"
+          }
+         ]
+        }
+       ],
+       "style": "default",
+       "text": "驳回"
+      }
+     ],
+     "button_config": {
+      "mutual_exclusion": false,
+      "not_repeat_click_mode": "AllUser"
+     },
+     "content": [
+      {
+       "value": "文章：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@稿件标题",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n稿件：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@原文链接（飞书文档）",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n截止：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@审核截止",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n第一步「去审稿」打开文档改；第二步点「填意见」在表格里写一句改了什么；第三步回来点「通过」。点「驳回」会自动退回上一环节。",
+       "value_type": "text"
+      }
+     ],
+     "content_type": "plain_text",
+     "receiver": [
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@三审人",
+       "value_type": "ref"
+      }
+     ],
+     "send_to_everyone": false,
+     "title": [
+      {
+       "value": "【公众号审稿·待三审】待处理",
+       "value_type": "text"
+      }
+     ],
+     "title_template_color": "purple"
+    },
+    "id": "s_msg3",
+    "title": "通知待三审审核人",
+    "type": "LarkMessageAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "btn_list": [
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.@原文链接（飞书文档）",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "打开稿件"
+      },
+      {
+       "btn_action": "setRecord",
+       "record_values": [
+        {
+         "field_name": "当前环节",
+         "value": [
+          {
+           "value": {
+            "name": "待一审"
+           },
+           "value_type": "option"
+          }
+         ]
+        },
+        {
+         "field_name": "当前状态",
+         "value": [
+          {
+           "value": {
+            "name": "审核中"
+           },
+           "value_type": "option"
+          }
+         ]
+        }
+       ],
+       "style": "primary",
+       "text": "改好了，重新提交"
+      }
+     ],
+     "button_config": {
+      "mutual_exclusion": false,
+      "not_repeat_click_mode": "AllUser"
+     },
+     "content": [
+      {
+       "value": "文章：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@稿件标题",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n有审核人驳回了这篇稿子。改完后点下面「改好了，重新提交」，稿子会自动回到一审，不用手改表格。",
+       "value_type": "text"
+      },
+      {
+       "value": "\n修改要点：\n",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@修改要点汇总",
+       "value_type": "ref"
+      }
+     ],
+     "content_type": "plain_text",
+     "receiver": [
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@发起人",
+       "value_type": "ref"
+      }
+     ],
+     "send_to_everyone": false,
+     "title": [
+      {
+       "value": "【公众号审稿·退回】稿件需要修改",
+       "value_type": "text"
+      }
+     ],
+     "title_template_color": "purple"
+    },
+    "id": "s_back",
+    "title": "通知发起人已退回",
+    "type": "LarkMessageAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "duration": 1
+    },
+    "id": "s_noop",
+    "title": "其他环节不通知",
+    "type": "Delay"
+   }
+  ]
+ },
+ {
+  "key": "03_会签结果",
+  "title": "WF2 会签出结果→改状态并回传发起人",
+  "status": "enabled",
+  "steps": [
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_watch_info": [
+      {
+       "field_name": "一审结论"
+      },
+      {
+       "field_name": "二审结论"
+      },
+      {
+       "field_name": "三审结论"
+      }
+     ],
+     "table_name": "稿件审核",
+     "trigger_control_list": [
+      "automationBatchUpdate"
+     ]
+    },
+    "id": "s_trig",
+    "next": "s_switch",
+    "title": "任一审核结论变化时触发",
+    "type": "SetRecordTrigger"
+   },
+   {
+    "children": {
+     "links": [
+      {
+       "desc": "有否决",
+       "kind": "case",
+       "label": "branch_1",
+       "to": "s_veto"
+      },
+      {
+       "desc": "有待修改",
+       "kind": "case",
+       "label": "branch_2",
+       "to": "s_fix"
+      },
+      {
+       "desc": "全票通过",
+       "kind": "case",
+       "label": "branch_3",
+       "to": "s_pass"
+      },
+      {
+       "desc": "默认分支",
+       "kind": "case",
+       "label": "default",
+       "to": ""
+      },
+      {
+       "kind": "case",
+       "to": "s_noop",
+       "label": "branch_4",
+       "desc": "未审完（兜底，不做任何事）"
+      }
+     ]
+    },
+    "data": {
+     "child_branch_list": [
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@一审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "不通过"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         },
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@二审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "不通过"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         },
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@三审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "不通过"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "有否决"
+      },
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@一审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "需修改"
+              },
+              "value_type": "option"
+             }
+            ]
+           },
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "退回作者"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         },
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@二审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "需修改"
+              },
+              "value_type": "option"
+             }
+            ]
+           },
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "退回作者"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         },
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@三审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "需修改"
+              },
+              "value_type": "option"
+             }
+            ]
+           },
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@当前环节",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "退回作者"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "有待修改"
+      },
+      {
+       "condition": {
+        "conditions": [
+         {
+          "conditions": [
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@一审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "通过"
+              },
+              "value_type": "option"
+             }
+            ]
+           },
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@二审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "通过"
+              },
+              "value_type": "option"
+             }
+            ]
+           },
+           {
+            "left_value": {
+             "extra_info": {
+              "table_name": "稿件审核"
+             },
+             "value": "$.s_trig.@三审结论",
+             "value_type": "ref"
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value": {
+               "name": "通过"
+              },
+              "value_type": "option"
+             }
+            ]
+           }
+          ],
+          "conjunction": "and"
+         }
+        ],
+        "conjunction": "or"
+       },
+       "name": "全票通过"
+      },
+      {
+       "name": "未审完",
+       "condition": {
+        "conjunction": "or",
+        "conditions": [
+         {
+          "conjunction": "and",
+          "conditions": [
+           {
+            "left_value": {
+             "value_type": "ref",
+             "value": "$.s_trig.@一审结论",
+             "extra_info": {
+              "table_name": "稿件审核"
+             }
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value_type": "option",
+              "value": {
+               "name": "不通过"
+              }
+             }
+            ]
+           },
+           {
+            "left_value": {
+             "value_type": "ref",
+             "value": "$.s_trig.@二审结论",
+             "extra_info": {
+              "table_name": "稿件审核"
+             }
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value_type": "option",
+              "value": {
+               "name": "不通过"
+              }
+             }
+            ]
+           },
+           {
+            "left_value": {
+             "value_type": "ref",
+             "value": "$.s_trig.@三审结论",
+             "extra_info": {
+              "table_name": "稿件审核"
+             }
+            },
+            "operator": "is",
+            "right_value": [
+             {
+              "value_type": "option",
+              "value": {
+               "name": "不通过"
+              }
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      }
+     ],
+     "mode": "exclusive",
+     "no_match_action": "classifyToOther"
+    },
+    "id": "s_switch",
+    "title": "按会签结果分流",
+    "type": "SwitchBranch"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "当前状态",
+       "value": [
+        {
+         "value": {
+          "name": "待修改"
+         },
+         "value_type": "option"
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_veto",
+    "next": "s_veto_notify",
+    "title": "状态置为待修改",
+    "type": "SetRecordAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "btn_list": [
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.recordLink",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "打开审核行"
+      }
+     ],
+     "button_config": {
+      "mutual_exclusion": false,
+      "not_repeat_click_mode": "AllUser"
+     },
+     "content": [
+      {
+       "value": "稿件：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@稿件标题",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n有审核人给出「不通过」，请先看意见再决定改稿还是撤稿：\n",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@修改要点汇总",
+       "value_type": "ref"
+      }
+     ],
+     "content_type": "plain_text",
+     "receiver": [
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@发起人",
+       "value_type": "ref"
+      }
+     ],
+     "send_to_everyone": false,
+     "title": [
+      {
+       "value": "稿件被否决",
+       "value_type": "text"
+      }
+     ],
+     "title_template_color": "purple"
+    },
+    "id": "s_veto_notify",
+    "title": "通知发起人有否决",
+    "type": "LarkMessageAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "当前状态",
+       "value": [
+        {
+         "value": {
+          "name": "待修改"
+         },
+         "value_type": "option"
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_fix",
+    "next": "s_fix_notify",
+    "title": "状态置为待修改",
+    "type": "SetRecordAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "btn_list": [
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.recordLink",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "打开审核行"
+      }
+     ],
+     "button_config": {
+      "mutual_exclusion": false,
+      "not_repeat_click_mode": "AllUser"
+     },
+     "content": [
+      {
+       "value": "稿件：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@稿件标题",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n至少一位审核人要求修改，意见如下：\n",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@修改要点汇总",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n改完后把状态改回「审核中」，未表态的审核人会继续处理。",
+       "value_type": "text"
+      }
+     ],
+     "content_type": "plain_text",
+     "receiver": [
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@发起人",
+       "value_type": "ref"
+      }
+     ],
+     "send_to_everyone": false,
+     "title": [
+      {
+       "value": "稿件需修改",
+       "value_type": "text"
+      }
+     ],
+     "title_template_color": "purple"
+    },
+    "id": "s_fix_notify",
+    "title": "通知发起人按意见修改",
+    "type": "LarkMessageAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "当前状态",
+       "value": [
+        {
+         "value": {
+          "name": "待发布"
+         },
+         "value_type": "option"
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_pass",
+    "next": "s_pass_notify",
+    "title": "状态置为待发布",
+    "type": "SetRecordAction"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "btn_list": [
+      {
+       "btn_action": "openLink",
+       "link": [
+        {
+         "extra_info": {
+          "table_name": "稿件审核"
+         },
+         "value": "$.s_trig.recordLink",
+         "value_type": "ref"
+        }
+       ],
+       "style": "default",
+       "text": "打开审核行"
+      }
+     ],
+     "button_config": {
+      "mutual_exclusion": false,
+      "not_repeat_click_mode": "AllUser"
+     },
+     "content": [
+      {
+       "value": "稿件：",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@稿件标题",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n三位审核人已全部通过，可以排版发布了。\n修订版：一审 ",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@一审修订版",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n二审： ",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@二审修订版",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n三审： ",
+       "value_type": "text"
+      },
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@三审修订版",
+       "value_type": "ref"
+      },
+      {
+       "value": "\n发布后把公众号成品链接回填到表格，状态会自动变成「已发布」。",
+       "value_type": "text"
+      }
+     ],
+     "content_type": "plain_text",
+     "receiver": [
+      {
+       "extra_info": {
+        "table_name": "稿件审核"
+       },
+       "value": "$.s_trig.@发起人",
+       "value_type": "ref"
+      }
+     ],
+     "send_to_everyone": false,
+     "title": [
+      {
+       "value": "稿件三方会签已通过",
+       "value_type": "text"
+      }
+     ],
+     "title_template_color": "purple"
+    },
+    "id": "s_pass_notify",
+    "title": "通知发起人可发布",
+    "type": "LarkMessageAction"
+   },
+   {
+    "id": "s_noop",
+    "type": "Delay",
+    "title": "未审完，不改变状态",
+    "next": null,
+    "data": {
+     "duration": 1
+    }
+   }
+  ]
+ },
+ {
+  "key": "04_回填发布",
+  "title": "WF3 回填成品链接→自动置为已发布",
+  "status": "enabled",
+  "steps": [
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_watch_info": [
+      {
+       "field_name": "成品链接（公众号）"
+      }
+     ],
+     "table_name": "稿件审核",
+     "trigger_control_list": [
+      "automationBatchUpdate"
+     ]
+    },
+    "id": "s_trig",
+    "next": "s_published",
+    "title": "成品链接被填写时触发",
+    "type": "SetRecordTrigger"
+   },
+   {
+    "children": {
+     "links": []
+    },
+    "data": {
+     "field_values": [
+      {
+       "field_name": "当前状态",
+       "value": [
+        {
+         "value": {
+          "name": "已发布"
+         },
+         "value_type": "option"
+        }
+       ]
+      },
+      {
+       "field_name": "实际发布时间",
+       "value": [
+        {
+         "value_type": "date",
+         "value": "now"
+        }
+       ]
+      },
+      {
+       "field_name": "发布人",
+       "value": [
+        {
+         "value": "$.s_trig.@三审人",
+         "value_type": "ref"
+        }
+       ]
+      },
+      {
+       "field_name": "当前环节",
+       "value": [
+        {
+         "value": {
+          "name": "已发布"
+         },
+         "value_type": "option"
+        }
+       ]
+      }
+     ],
+     "filter_info": null,
+     "max_set_record_num": 15000,
+     "ref_info": {
+      "step_id": "s_trig"
+     },
+     "table_name": "稿件审核"
+    },
+    "id": "s_published",
+    "title": "状态置为已发布",
+    "type": "SetRecordAction"
+   }
+  ]
+ }
+]
