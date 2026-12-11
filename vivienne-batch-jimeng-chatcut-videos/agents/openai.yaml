@@ -1,0 +1,4 @@
+interface:
+  display_name: "即梦批量成片"
+  short_description: "批量完成即梦素材生成、字幕判断、配乐剪辑、检查与成片导出"
+  default_prompt: "Use $vivienne-batch-jimeng-chatcut-videos to process all ready video jobs end to end."
