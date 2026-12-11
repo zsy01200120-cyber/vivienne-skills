@@ -1,0 +1,4 @@
+interface:
+  display_name: "口播六风格实验室"
+  short_description: "同一口播生成六套剪辑方案与预览总览，选定后制作并按单变量迭代"
+  default_prompt: "使用 $vivienne-edit-style-lab 为这条口播生成六套差异明确的风格卡、共同样段预览和总览页，等我选定后继续制作。"
