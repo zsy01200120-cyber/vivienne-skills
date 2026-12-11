@@ -74,3 +74,17 @@ Use this index to shortlist. Read the referenced card before recommending it.
 - `creators/jingwei/structure-03.md` — 编号决策与避坑指南
 - `creators/jingwei/structure-04.md` — 外部案例迁移到获客
 - `creators/jingwei/structure-05.md` — 创业路径与方法演化复盘
+
+## 林子（8月广州沙龙） — `creators/linzi/expression-guide.md`
+
+- `creators/linzi/structure-01.md` — 成果录屏到完整工作流
+- `creators/linzi/structure-02.md` — 先定标准再让AI执行
+- `creators/linzi/structure-03.md` — 工作台模块巡览
+- `creators/linzi/structure-04.md` — 反常识避坑到可做范围
+
+## 流量李渔 — `creators/liyu/expression-guide.md`
+
+- `creators/liyu/structure-01.md` — 误区拆解到平台目标
+- `creators/liyu/structure-02.md` — 抽象机制借类比落地
+- `creators/liyu/structure-03.md` — 注意力节点交错价值刺激
+- `creators/liyu/structure-04.md` — 先定受众价值再设计账号
