@@ -1,0 +1,4 @@
+interface:
+  display_name: "大李一盏灯"
+  short_description: "用生活化解释与具体操作写中文口播，让新手听懂并完成一件小事"
+  default_prompt: "用 $dali-copywriting，把这个想法写成一篇易懂、紧凑的口播稿。"
