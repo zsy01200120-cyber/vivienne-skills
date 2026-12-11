@@ -1,0 +1,32 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,PingFang SC,48,&H00FFFFFF,&H00FFFFFF,&H80585858,&H80585858,-1,0,0,0,100,100,0,0,3,12,0,2,36,36,150,1
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:00.57,Default,,0,0,0,,我发现
+Dialogue: 0,0:00:00.57,0:00:01.40,Default,,0,0,0,,我们很多时候
+Dialogue: 0,0:00:01.40,0:00:02.93,Default,,0,0,0,,对于AI是有偏见的
+Dialogue: 0,0:00:02.93,0:00:03.82,Default,,0,0,0,,很多老板会说
+Dialogue: 0,0:00:03.82,0:00:06.14,Default,,0,0,0,,如果说员工用AI做的东西
+Dialogue: 0,0:00:06.22,0:00:06.98,Default,,0,0,0,,他就会觉得是
+Dialogue: 0,0:00:06.98,0:00:08.83,Default,,0,0,0,,用很少的时间去糊弄的
+Dialogue: 0,0:00:08.83,0:00:10.03,Default,,0,0,0,,但是我们反过来想
+Dialogue: 0,0:00:10.03,0:00:11.24,Default,,0,0,0,,我们在乎的真的是
+Dialogue: 0,0:00:11.24,0:00:12.67,Default,,0,0,0,,做这个东西的时间吗
+Dialogue: 0,0:00:12.70,0:00:14.36,Default,,0,0,0,,如果说这个文稿是
+Dialogue: 0,0:00:14.36,0:00:15.46,Default,,0,0,0,,因为员工
+Dialogue: 0,0:00:15.46,0:00:17.10,Default,,0,0,0,,善用AI工具
+Dialogue: 0,0:00:17.20,0:00:17.83,Default,,0,0,0,,它做出来就是
+Dialogue: 0,0:00:17.83,0:00:18.90,Default,,0,0,0,,符合验收标准的
+Dialogue: 0,0:00:18.90,0:00:20.53,Default,,0,0,0,,那我们的目的不就达成了吗
+Dialogue: 0,0:00:20.53,0:00:22.29,Default,,0,0,0,,所以说我们先作为老板
+Dialogue: 0,0:00:22.29,0:00:23.63,Default,,0,0,0,,作为和AI协作的人
+Dialogue: 0,0:00:23.63,0:00:24.49,Default,,0,0,0,,只要找到
+Dialogue: 0,0:00:24.49,0:00:25.93,Default,,0,0,0,,正确的验收标准就好了
+Dialogue: 0,0:00:25.93,0:00:27.37,Default,,0,0,0,,如果更快地拿到结果
+Dialogue: 0,0:00:27.37,0:00:27.97,Default,,0,0,0,,应该是
+Dialogue: 0,0:00:27.97,0:00:29.20,Default,,0,0,0,,被嘉奖的一件事情
