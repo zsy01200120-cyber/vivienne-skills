@@ -1,5 +1,5 @@
 ---
-name: vivienne-promotion-review
+name: promotion-review
 description: 产品推广数据复盘。用户说“开始推广复盘”“更新推广日报”“生成推广周报”，或提供推广回填、访问、注册、使用、订单数据要求分析时使用。支持首次产品配置、多产品独立台账、证据检查和阶段报告。
 ---
 
