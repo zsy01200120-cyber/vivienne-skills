@@ -26,3 +26,5 @@ python3 -m venv ~/.venvs/vivienne-talking-head
 后续不带 --download-model 就是仅用本地模型；也可通过 VIVIENNE_ASR_MODEL 设置名称或目录。新机器仍需安装依赖并准备模型，不承诺解压即运行。离线缺模型时停止并说明，不转云端收费服务。
 
 这是规则与脚本分发包，需AI助手理解素材、决定剪辑和检查输出。不是脱离AI助手的独立一键剪辑应用。
+
+第二版新增本地去音效交付辅助工具voice_only.py，需要独立干净口播音轨；支持方式见SKILL.md。包装执行时先读references/vivienne-style.md，字体和模型均由目标机器准备。
