@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vivienne 黑粉大字海报"
+  short_description: "复用黑底亮粉、巨型标题与几何色块，制作清晰有层级的课程和产品海报"
+  default_prompt: "使用 $vivienne-black-pink-posters，将我的文案制作成Vivienne黑粉大字海报。"
+policy:
+  allow_implicit_invocation: true
