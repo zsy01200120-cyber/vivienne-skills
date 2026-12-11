@@ -1,0 +1,1017 @@
+[
+  {
+    "id": "highlighter-sweep",
+    "name": "荧光笔扫过",
+    "description": "用品牌强调色扫过关键词",
+    "category": "观点表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "这句话值得划下来",
+      "subtitle": "品牌色只服务于观点，不制造噪音",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "这句话值得划下来"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "品牌色只服务于观点，不制造噪音"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "keyword-pop-highlight",
+    "name": "关键词强调",
+    "description": "强调一句话中的关键词",
+    "category": "观点表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "只突出一个词",
+      "subtitle": "让观众一眼抓到这句话的重心",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "只突出一个词"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "让观众一眼抓到这句话的重心"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "line-by-line-slide",
+    "name": "金句逐行揭示",
+    "description": "逐行揭示一句关键观点",
+    "category": "观点表达",
+    "timing": {
+      "minMs": 1200,
+      "defaultMs": 3200,
+      "maxMs": 9000
+    },
+    "defaults": {
+      "quote": "真正重要的，\n是把复杂变简单。",
+      "attribution": "Vivi",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "quote",
+        "label": "引用",
+        "type": "textarea",
+        "default": "真正重要的，\n是把复杂变简单。"
+      },
+      {
+        "key": "attribution",
+        "label": "署名",
+        "type": "text",
+        "default": "Vivi"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "quote-card",
+    "name": "引用卡",
+    "description": "呈现引用与来源",
+    "category": "观点表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "先把复杂变简单",
+      "subtitle": "— Vivi",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "先把复杂变简单"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "— Vivi"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "strike-and-replace",
+    "name": "划掉并替换",
+    "description": "显示观点修正前后",
+    "category": "观点表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "不是更多，而是更准",
+      "subtitle": "用一次修正建立观点转折",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "不是更多，而是更准"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "用一次修正建立观点转折"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "chapter-progress-list",
+    "name": "章节进度列表",
+    "description": "显示章节位置与进度",
+    "category": "结构表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "现在讲到第二章",
+      "subtitle": "把当前位置交代清楚",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "现在讲到第二章"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "把当前位置交代清楚"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "converging-arrows",
+    "name": "汇聚箭头",
+    "description": "多条线索汇聚到结论",
+    "category": "结构表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "线索汇成结论",
+      "subtitle": "多个原因，指向一个答案",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "线索汇成结论"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "多个原因，指向一个答案"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "info-term-card",
+    "name": "术语信息卡",
+    "description": "解释一个术语或概念",
+    "category": "结构表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "什么是虚拟时间",
+      "subtitle": "由外部帧号决定动画所处的时刻",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "什么是虚拟时间"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "由外部帧号决定动画所处的时刻"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "numbered-step-stack",
+    "name": "编号步骤堆叠",
+    "description": "逐项建立步骤结构",
+    "category": "结构表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "三步完成",
+      "subtitle": "准备 · 执行 · 验收",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "三步完成"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "准备 · 执行 · 验收"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "step-timeline-vertical",
+    "name": "垂直时间线",
+    "description": "按时间顺序呈现节点",
+    "category": "结构表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "事情如何发生",
+      "subtitle": "节点沿时间顺序逐个落位",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "事情如何发生"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "节点沿时间顺序逐个落位"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "callout-line-label",
+    "name": "标注线标签",
+    "description": "指向画面局部并解释",
+    "category": "口播辅助",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "注意这里",
+      "subtitle": "用细线精确指向画面重点",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "注意这里"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "用细线精确指向画面重点"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "chapter-title-card",
+    "name": "章节标题卡",
+    "description": "口播章节转场标题",
+    "category": "口播辅助",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "第二章：开始编排",
+      "subtitle": "从字幕到动效时间轴",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "第二章：开始编排"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "从字幕到动效时间轴"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "focus-dim-spotlight",
+    "name": "焦点压暗聚光",
+    "description": "压暗环境并突出主体",
+    "category": "口播辅助",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "把注意力留在这里",
+      "subtitle": "降低环境权重，突出唯一焦点",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "把注意力留在这里"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "降低环境权重，突出唯一焦点"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "lower-third-nameplate",
+    "name": "人名条",
+    "description": "显示人物姓名与身份",
+    "category": "口播辅助",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "Vivi",
+      "subtitle": "AI 内容创作者",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "Vivi"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "AI 内容创作者"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "pip-zoom-box",
+    "name": "画中画放大框",
+    "description": "放大展示画面细节",
+    "category": "口播辅助",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "细节放大",
+      "subtitle": "不遮挡主体的局部解释",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "细节放大"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "不遮挡主体的局部解释"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "bar-chart-growth",
+    "name": "柱状增长",
+    "description": "两组数值的克制柱状对比",
+    "category": "数据表达",
+    "timing": {
+      "minMs": 1000,
+      "defaultMs": 2800,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "增长对比",
+      "labelA": "之前",
+      "labelB": "现在",
+      "valueA": 42,
+      "valueB": 86,
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "增长对比"
+      },
+      {
+        "key": "labelA",
+        "label": "指标 A",
+        "type": "text",
+        "default": "之前"
+      },
+      {
+        "key": "labelB",
+        "label": "指标 B",
+        "type": "text",
+        "default": "现在"
+      },
+      {
+        "key": "valueA",
+        "label": "数值 A",
+        "type": "number",
+        "default": 42,
+        "min": 0,
+        "max": 1000000
+      },
+      {
+        "key": "valueB",
+        "label": "数值 B",
+        "type": "number",
+        "default": 86,
+        "min": 0,
+        "max": 1000000
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "count-badge-title",
+    "name": "数字标签标题",
+    "description": "数字徽章配合短标题",
+    "category": "数据表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "第一个关键结论",
+      "subtitle": "数字徽章建立清晰的信息序号",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "第一个关键结论"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "数字徽章建立清晰的信息序号"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "line-chart-story-draw",
+    "name": "折线故事",
+    "description": "按叙事节奏绘制趋势",
+    "category": "数据表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "变化不是直线",
+      "subtitle": "用转折点讲清增长发生的过程",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "变化不是直线"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "用转折点讲清增长发生的过程"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "metric-with-sparkline",
+    "name": "指标与迷你趋势",
+    "description": "指标与简洁趋势线同屏",
+    "category": "数据表达",
+    "timing": {
+      "minMs": 700,
+      "defaultMs": 2400,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "title": "效率持续上升",
+      "subtitle": "趋势先抵达，结论随后落定",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "title",
+        "label": "标题",
+        "type": "text",
+        "default": "效率持续上升"
+      },
+      {
+        "key": "subtitle",
+        "label": "说明",
+        "type": "textarea",
+        "default": "趋势先抵达，结论随后落定"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  },
+  {
+    "id": "number-counter",
+    "name": "核心数字滚动",
+    "description": "从零稳定递增到核心指标",
+    "category": "数据表达",
+    "timing": {
+      "minMs": 900,
+      "defaultMs": 2600,
+      "maxMs": 8000
+    },
+    "defaults": {
+      "label": "核心指标",
+      "value": 2026,
+      "suffix": "万",
+      "color": "accent"
+    },
+    "parameters": [
+      {
+        "key": "label",
+        "label": "标签",
+        "type": "text",
+        "default": "核心指标"
+      },
+      {
+        "key": "value",
+        "label": "数值",
+        "type": "number",
+        "default": 2026,
+        "min": -1000000000,
+        "max": 1000000000,
+        "step": 1
+      },
+      {
+        "key": "suffix",
+        "label": "单位",
+        "type": "text",
+        "default": "万"
+      },
+      {
+        "key": "color",
+        "label": "语义色",
+        "type": "semantic-color",
+        "default": "accent",
+        "enum": [
+          "accent",
+          "ink",
+          "paper",
+          "surface",
+          "muted"
+        ]
+      }
+    ],
+    "capabilities": {
+      "transparent": true,
+      "hasAudio": false,
+      "supportsLight": true,
+      "supportsDark": true
+    }
+  }
+]
