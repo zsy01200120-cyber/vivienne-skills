@@ -1,0 +1,16 @@
+{
+  "app_id": "YOUR_VALUE",
+  "app_secret": "YOUR_VALUE",
+  "base_token": "从链接 /base/ 后面复制",
+  "table_id": "YOUR_VALUE",
+  "table_name": "内容复盘",
+  "match_fields": ["稿件标题"],
+  "never_write": ["复盘备注"],
+  "field_map": {
+    "内容标题": "稿件标题"
+  },
+  "const_fields": {
+    "数据来源": "公众号后台导出"
+  },
+  "create_missing": false
+}
