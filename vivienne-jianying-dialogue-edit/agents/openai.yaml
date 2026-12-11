@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vivienne 剪映口播剪辑"
+  short_description: "按实拍剪口播与对话，同步黄色重点字幕、收藏音效、动画和放大关键帧"
+  default_prompt: "使用 $vivienne-jianying-dialogue-edit，按Vivienne确认风格剪辑我提供的视频，以实拍为准，交付可编辑剪映草稿。"
