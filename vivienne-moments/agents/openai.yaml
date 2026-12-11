@@ -1,0 +1,6 @@
+interface:
+  display_name: "Vivienne朋友圈"
+  short_description: "按本人范文与修改反馈写朋友圈，支持五类内容、自然表达与知识库归档"
+  default_prompt: "用 $vivienne-moments 把我提供的选题或素材写成一条符合我表达习惯的朋友圈。"
+policy:
+  allow_implicit_invocation: true
