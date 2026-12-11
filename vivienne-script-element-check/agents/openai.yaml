@@ -1,0 +1,4 @@
+interface:
+  display_name: "文案爆款元素检查"
+  short_description: "逐项检查口播文案的八类元素，引用原句定位缺口并引导具体补写"
+  default_prompt: "使用 $vivienne-script-element-check 检查下面的文案，找出最值得补强的地方并给出具体改法。"
