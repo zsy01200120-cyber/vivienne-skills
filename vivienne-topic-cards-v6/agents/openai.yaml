@@ -1,6 +1,6 @@
 interface:
   display_name: "Vivienne 主题卡包装 V6"
-  short_description: "左侧主题同步变化，右侧多版式暗色卡逐点呈现的横版口播包装"
-  default_prompt: "使用 $vivienne-topic-cards-v6 按口播主题拆分信息，制作左右同步的多版式动效包装。"
+  short_description: "剪气口和重说、主题卡动效包装、导入并检查剪映草稿"
+  default_prompt: "使用 $vivienne-topic-cards-v6 先剪气口和重说，重算字幕与卡片时间，制作主题同步动效包装，并导入剪映原生检查。"
 policy:
   allow_implicit_invocation: true

@@ -20,6 +20,7 @@ from pyJianYingDraft import (
     ClipSettings,
     DraftFolder,
     TextBorder,
+    TextBackground,
     TextSegment,
     TextStyle,
     Timerange,
@@ -290,6 +291,8 @@ def generate(config: dict[str, Any]) -> dict[str, Any]:
         max_line_width=float(config.get("subtitle_max_line_width", 0.78)),
     )
     border = TextBorder(color=border_color, width=float(config.get("subtitle_border_width", 34.0)))
+    bg_config = config.get('subtitle_background')
+    background = TextBackground(**bg_config) if bg_config else None
     position = ClipSettings(transform_y=float(config.get("subtitle_y", -0.73)))
     for caption in captions:
         script.add_segment(
@@ -298,6 +301,7 @@ def generate(config: dict[str, Any]) -> dict[str, Any]:
                 Timerange(caption.start_us, caption.end_us - caption.start_us),
                 style=text_style,
                 border=border,
+                background=background,
                 clip_settings=position,
             ),
             subtitle_track,
