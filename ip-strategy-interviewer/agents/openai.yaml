@@ -1,0 +1,4 @@
+interface:
+  display_name: "IP 策略访谈官"
+  short_description: "一问一答生成个人IP定位与商业全案"
+  default_prompt: "使用 $ip-strategy-interviewer，一个问题一个问题采访我，并把我的回答整理成完整的个人IP策划案。"
