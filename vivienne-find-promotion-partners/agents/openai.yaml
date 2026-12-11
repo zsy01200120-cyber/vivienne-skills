@@ -1,0 +1,4 @@
+interface:
+  display_name: "寻找推广达人和渠道"
+  short_description: "联网核验真实达人、商务联系方式并生成个性化建联清单"
+  default_prompt: "Use $find-promotion-partners to research verified promotion partners for my product and target audience, then create a source-backed outreach workbook."
