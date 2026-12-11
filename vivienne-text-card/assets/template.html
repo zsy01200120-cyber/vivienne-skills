@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vivienne · 文字长图</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#272a26;background:#eeeee9;font-synthesis:none}*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit}button{cursor:pointer}header{height:88px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dadcd4;background:#f7f7f2}header strong{font-size:21px;font-weight:600;letter-spacing:-.5px}.brand{display:flex;gap:13px;align-items:center}.mark{width:36px;height:36px;background:#47533f;color:#fff;display:grid;place-items:center;border-radius:50%;font-family:Georgia;font-style:italic;font-size:24px}.tag{font-size:12px;color:#777e72;letter-spacing:1px}main{max-width:1450px;margin:auto;padding:36px 5vw;display:grid;grid-template-columns:minmax(330px,440px) minmax(320px,1fr);gap:48px}h1{font-size:30px;font-weight:500;letter-spacing:-1px;margin:0 0 10px}.intro{font-size:14px;color:#7c8276;line-height:1.8;margin:0 0 29px}.labelrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:11px}.labelrow label{font-size:14px;font-weight:600}#count{font-size:12px;color:#92958c}textarea{resize:vertical;width:100%;height:360px;min-height:180px;border:1px solid #d8dcd1;border-radius:12px;padding:20px;background:#fcfcf9;line-height:1.9;font-size:15px;color:#343830;outline:none}textarea:focus,input:focus{border-color:#78896e;box-shadow:0 0 0 3px #758b6515}.hint{font-size:12px;color:#858a7d;line-height:1.8;margin:10px 0 18px}.download{width:100%;border:0;border-radius:10px;padding:16px;background:#47583c;color:#fff;font-weight:500;font-size:15px;transition:background .2s}.download:hover{background:#34422c}.download:disabled{background:#a6afa0;cursor:not-allowed}details{margin-top:25px;border-top:1px solid #d7dbcf;padding-top:20px;font-size:13px}summary{cursor:pointer;color:#697160}input[type=text]{width:100%;padding:11px 13px;border:1px solid #d5dacd;border-radius:7px;margin:9px 0 16px;background:#fcfcf8}details label{display:block;margin-top:15px;color:#5a6452}.uploads{display:flex;gap:10px}.upload{flex:1;background:#f8f9f3;border:1px solid #d5dacd;border-radius:7px;padding:10px;text-align:center;cursor:pointer;font-size:12px}.upload input{display:none}.reset{border:0;background:none;color:#7b826f;font-size:12px;margin-top:15px;padding:0;text-decoration:underline}.previewbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;color:#747c6b;font-size:12px}.previewbar strong{font-size:13px;color:#4e5747;font-weight:500}.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7b8e68;margin-right:7px}.stage{background:#e1e3db;border:1px solid #d9ddd1;border-radius:15px;padding:27px;max-height:calc(100vh - 187px);min-height:450px;overflow:auto;text-align:center;scrollbar-width:thin}canvas{display:block;width:100%;max-width:440px;height:auto;margin:auto;box-shadow:0 7px 26px #3f493016;background:#f7f7f7}#status{min-height:22px;margin:12px 0 0;font-size:12px;color:#727e66;line-height:1.7}#status.error{color:#b54535}.footnote{text-align:center;margin:14px 0;font-size:11px;color:#929788}.empty{padding:90px 20px;color:#939b89;line-height:2;font-size:14px}[hidden]{display:none!important}@media(max-width:800px){header{height:72px}.tag{display:none}main{grid-template-columns:1fr;gap:28px;padding-top:25px}textarea{height:250px}.stage{max-height:none;padding:18px}h1{font-size:26px}.intro{margin-bottom:20px}}
+</style></head><body>
+<header><div class="brand"><span class="mark">V</span><strong>Vivienne <span style="font-weight:400;color:#8c9385">/ 文字长图</span></strong></div><span class="tag">让文字，自己成为画面</span></header>
+<main><section><h1>写下来，就成一张图。</h1><p class="intro">宋体、留白，和你的落款。<br>把注意力留给表达，排版交给这里。</p>
+<div class="labelrow"><label for="text">你的文字</label><span id="count">0 字</span></div>
+<textarea id="text" placeholder="在这里输入或粘贴文字…&#10;&#10;空一行，即可另起一个段落。" spellcheck="false"></textarea>
+<p class="hint">至少 9:16 · 长文自动加长 · 短文适度放大<br>保留你的换行与段落，输入后自动更新预览。</p>
+<button id="download" class="download" disabled>↓ 保存高清图片</button><p id="status" role="status" aria-live="polite">正在准备你的落款…</p>
+<details><summary>落款设置 <span style="color:#929889">· 已为你预设</span></summary><label for="name">署名</label><input id="name" type="text" maxlength="50" value="Vivienne 的 AI 圈"><div class="uploads"><label class="upload">更换头像<input id="avatar" type="file" accept="image/*"></label><label class="upload">更换二维码<input id="qr" type="file" accept="image/*"></label></div><button class="reset" id="reset">恢复默认落款</button><p class="hint">设置仅保存在当前浏览器。正文与图片不会上传。</p></details>
+</section><section><div class="previewbar"><strong><span class="dot"></span>实时预览</strong><span id="dimensions">1200 × 2134 px</span></div><div class="stage"><canvas id="canvas" width="1200" height="2134" aria-label="生成图片预览"></canvas><div id="empty" class="empty" hidden>在左侧写下第一句话。<br>你的长图，会出现在这里。</div></div><p class="footnote">原尺寸 PNG 导出 · 无水印 · 离线可用</p></section></main>
+<script>const DEFAULT_ASSETS = {"avatar":"data:,","qr":"data:,"};</script><script>(function(root) {
+  const segmenter = typeof Intl.Segmenter === 'function' ? new Intl.Segmenter('zh', {granularity:'grapheme'}) : null;
+  const graphemes = text => segmenter ? Array.from(segmenter.segment(text), x=>x.segment) : Array.from(text);
+  const closing = /^[，。！？；：、）》】」』〕〉…,.!?;:%％]/u;
+  const opening = /[（《【「『〔〈“‘(]$/u;
+  function wrap(text, measure, width) {
+    const chars = graphemes(text), result = []; let start = 0;
+    while(start < chars.length) {
+      let end = start, line = '';
+      while(end < chars.length && measure(line + chars[end]) <= width) line += chars[end++];
+      if(end === start) end++;
+      if(end < chars.length) {
+        while(end > start + 1 && (closing.test(chars[end]) || opening.test(chars[end - 1]))) end--;
+        // If punctuation alone exceeds the available width, preserve content rather than looping.
+      }
+      result.push(chars.slice(start, end).join('')); start = end;
+    }
+    return result.length ? result : [''];
+  }
+  function layout(text, measureAtSize) {
+    text = text.replace(/\r\n?/g,'\n').replace(/\t/g,'    ').trim();
+    if(!text) return {empty:true, width:1200,height:2134,lines:[]};
+    if(text.length > 40000) throw new Error('文字过长，请分成两张或多张图片生成。');
+    const count = graphemes(text).length;
+    const size = count < 90 ? 68 : count < 180 ? 64 : count < 280 ? 60 : 58;
+    const leading = Math.round(size * 1.65), gap = Math.round(size * .65);
+    const paragraphs = text.split(/\n[ \t]*\n+/);
+    const lines = []; let y = 252;
+    paragraphs.forEach((p, index) => {
+      if(index) y += gap;
+      for(const hard of p.split('\n')) {
+        for(const line of wrap(hard, s=>measureAtSize(s, size), 960)) {
+          lines.push({text:line,y}); y += leading;
+        }
+      }
+    });
+    const textBottom = y - leading + size;
+    const height = Math.max(2134, Math.ceil(textBottom + 488));
+    if(height > 24000) throw new Error('文字过长，图片将超过 24000 像素，请分成两张或多张生成。');
+    return {empty:false,width:1200,height,size,leading,lines,textBottom,footerTop:height-238};
+  }
+  const api = {graphemes,wrap,layout};
+  if(typeof module !== 'undefined' && module.exports) module.exports = api;
+  root.CardLayout = api;
+})(typeof globalThis !== 'undefined' ? globalThis : window);
+</script><script>const $ = id=>document.getElementById(id);
+const canvas = $('canvas'), ctx = canvas.getContext('2d');
+const SAMPLE = '把时间花在真正想做的事情上。\n\n不必等到一切准备好，才允许自己开始。\n\n先做一个小小的尝试，再让答案慢慢长出来。';
+const KEY = 'vivienne-text-card-v1';
+let images = {}, ready = false, currentLayout = null, timer, generation = 0;
+let state = {text:SAMPLE, name:'Vivienne 的 AI 圈', avatar:null, qr:null};
+try {const saved = JSON.parse(localStorage.getItem(KEY)); if(saved && typeof saved === 'object') for(const key of Object.keys(state)) if(typeof saved[key] === 'string' || saved[key] === null) state[key] = saved[key];} catch {}
+$('text').value = state.text ?? SAMPLE; $('name').value = state.name ?? 'Vivienne 的 AI 圈';
+function message(text, error=false) {$('status').textContent=text; $('status').className=error?'error':'';}
+function persist() {try {localStorage.setItem(KEY,JSON.stringify(state));return true;} catch {return false;}}
+function loadImage(src) {return new Promise((resolve,reject)=>{const img = new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(new Error('图片无法读取，请换一张 PNG 或 JPG 图片。'));img.src=src;});}
+function setFont(size) {ctx.font=`300 ${size}px "Songti SC", "STSong", "SimSun", serif`;ctx.textBaseline='top';}
+function square(img, x,y,size,crop) {
+  const side=Math.min(img.naturalWidth,img.naturalHeight);
+  const r=crop||{x:(img.naturalWidth-side)/2,y:(img.naturalHeight-side)/2,w:side,h:side};
+  ctx.drawImage(img,r.x,r.y,r.w,r.h,x,y,size,size);
+}
+function draw() {
+  if(!ready) return;
+  state.text=$('text').value; state.name=$('name').value;
+  $('count').textContent=`${CardLayout.graphemes(state.text).length} 字`;
+  $('download').disabled=true;
+  try {
+    currentLayout=CardLayout.layout(state.text,(s,size)=>{setFont(size);return ctx.measureText(s).width;});
+    $('empty').hidden=!currentLayout.empty;canvas.hidden=currentLayout.empty;
+    if(currentLayout.empty) {message('输入文字后即可生成。');$('dimensions').textContent='至少 1200 × 2134 px';persist();return;}
+    const l=currentLayout;canvas.width=l.width;canvas.height=l.height;
+    ctx.fillStyle='#f7f7f7';ctx.fillRect(0,0,l.width,l.height);
+    ctx.fillStyle='#121212';setFont(l.size);
+    l.lines.forEach(line=>ctx.fillText(line.text,120,line.y));
+    // Match the reference: left-aligned circular avatar and name, QR at bottom right.
+    const avatarX=72, avatarY=l.height-178, avatarSize=108;
+    ctx.save();ctx.beginPath();ctx.arc(avatarX+54,avatarY+54,54,0,Math.PI*2);ctx.clip();
+    square(images.avatar,avatarX,avatarY,avatarSize,state.avatar?null:{x:76,y:36,w:230,h:230});ctx.restore();
+    const label=state.name.trim() || 'Vivienne 的 AI 圈';
+    let nameSize=42;ctx.font=`${nameSize}px -apple-system, "PingFang SC", sans-serif`;
+    while(ctx.measureText(label).width>620 && nameSize>18){nameSize--;ctx.font=`${nameSize}px -apple-system, "PingFang SC", sans-serif`;}
+    ctx.fillStyle='#292b27';ctx.textBaseline='middle';ctx.fillText(label,205,avatarY+54,620);
+    const badgeX=205+Math.min(ctx.measureText(label).width,620)+35;
+    const badgeY=avatarY+54;
+    ctx.save();ctx.translate(badgeX,badgeY);ctx.beginPath();
+    for(let i=0;i<24;i++) {
+      const angle=-Math.PI/2+i*Math.PI/12;
+      const radius=i%2===0?21:17;
+      const x=Math.cos(angle)*radius,y=Math.sin(angle)*radius;
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+    }
+    ctx.closePath();ctx.fillStyle='#ffcf00';ctx.fill();
+    ctx.beginPath();ctx.moveTo(-9,0);ctx.lineTo(-3,6);ctx.lineTo(10,-7);
+    ctx.strokeStyle='#fff';ctx.lineWidth=3.5;ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();ctx.restore();
+    const qrSize=202, qrX=926, qrY=l.height-238;
+    ctx.fillStyle='#fff';ctx.fillRect(qrX,qrY,qrSize,qrSize);
+    if(!state.qr) square(images.qr,qrX+12,qrY+12,qrSize-24,{x:122,y:9,w:645,h:645});
+    else {const scale=Math.min((qrSize-16)/images.qr.naturalWidth,(qrSize-16)/images.qr.naturalHeight);const w=images.qr.naturalWidth*scale,h=images.qr.naturalHeight*scale;ctx.drawImage(images.qr,qrX+(qrSize-w)/2,qrY+(qrSize-h)/2,w,h);}
+    $('dimensions').textContent=`1200 × ${l.height} px`;
+    $('download').disabled=false;
+    message(persist()?'已生成，随时可以保存高清图片。':'已生成。当前浏览器无法保存设置，仍可正常下载图片。');
+  } catch(error) {currentLayout=null;canvas.hidden=true;$('empty').hidden=false;$('empty').textContent='请缩短正文后继续生成。';message(error.message,true);}
+}
+$('text').addEventListener('input',()=>{clearTimeout(timer);$('download').disabled=true;timer=setTimeout(draw,120);});
+$('name').addEventListener('input',draw);
+$('download').addEventListener('click',async()=>{
+  draw();if(!currentLayout || currentLayout.empty) return;
+  $('download').disabled=true;
+  try {
+    const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(new Error('导出失败，请缩短文字后重试。')),'image/png'));
+    const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download=`${(state.name.trim()||'Vivienne').replace(/[\\/:*?"<>|]/g,'_')}-文字长图-${new Date().toISOString().slice(0,10)}.png`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);message('PNG 已导出，请在浏览器下载文件夹查看。');
+  } catch(error){message(error.message,true);}finally{$('download').disabled=false;}
+});
+for(const type of ['avatar','qr']) $(type).addEventListener('change',async event=>{
+  const file=event.target.files[0]; if(!file) return;const ticket=++generation;
+  try {
+    if(file.size>8*1024*1024) throw new Error('图片大于 8 MB，请选择更小的图片。');
+    const src=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('读取图片失败。'));r.readAsDataURL(file);});
+    const img=await loadImage(src);if(ticket!==generation)return;
+    images[type]=img;state[type]=src;draw();
+  }catch(error){message(error.message,true);}finally{event.target.value='';}
+});
+$('reset').addEventListener('click',async()=>{
+  const ticket=++generation;
+  try{const loaded=await Promise.all([loadImage(DEFAULT_ASSETS.avatar),loadImage(DEFAULT_ASSETS.qr)]);if(ticket!==generation)return;state.avatar=null;state.qr=null;$('name').value='Vivienne 的 AI 圈';images={avatar:loaded[0],qr:loaded[1]};draw();}catch(error){message(error.message,true);}
+});
+(async()=>{
+  try {
+    const results=await Promise.all(['avatar','qr'].map(async type=>{try{return await loadImage(state[type]||DEFAULT_ASSETS[type]);}catch{state[type]=null;return await loadImage(DEFAULT_ASSETS[type]);}}));
+    images={avatar:results[0],qr:results[1]};await document.fonts.ready;ready=true;draw();
+  }catch(error){message('素材加载失败：'+error.message,true);}
+})();
+</script></body></html>
