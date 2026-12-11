@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vivienne 暗色口播封面"
+  short_description: "按固定暗色蒙版与居中细体规范制作竖版 3:4 视频封面"
+  default_prompt: "按 Vivienne 系列既定格式，用我提供的图片或视频制作竖版 3:4 封面，严格保留标题原文。"
