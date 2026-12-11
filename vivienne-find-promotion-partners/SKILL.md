@@ -1,5 +1,5 @@
 ---
-name: find-promotion-partners
+name: vivienne-find-promotion-partners
 description: Research, verify, score, and prioritize real creators, influencers, merchant service providers, channel partners, and niche operators for promoting a user-supplied product to a defined audience, then create a source-backed outreach workbook with recent activity, public business contacts, personalized first messages, follow-ups, and pilot structures. Use when the user asks to 找达人、找带货达人、达人清单、推广合作名单、渠道合作伙伴、公开微信/商务联系方式、达人画像、建联话术、批量筛选KOL/KOC、influencer research, creator outreach, or partner prospecting on Douyin, Xiaohongshu, WeChat Channels, Bilibili, Kuaishou, or other public platforms.
 ---
 
