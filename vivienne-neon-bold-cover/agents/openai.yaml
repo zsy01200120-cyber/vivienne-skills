@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vivienne 黑黄蓝大字封面"
+  short_description: "用人物照片和标题制作黑底蓝光人像、白黄超粗大字的竖版封面"
+  default_prompt: "使用 $vivienne-neon-bold-cover，把我提供的人物素材和标题做成参考风格的 3:4 黑黄蓝大字封面。"
