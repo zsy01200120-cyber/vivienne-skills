@@ -23,16 +23,9 @@ The topic selects what to discuss. The purpose selects why the content exists. T
 | 模糊概念、错误问题、强认知差 | DBS问题拆毁重建；李守洲概念拆词 |
 | 客户案例、咨询复盘、自然转化 | 瑶瑶客户诊断复盘；曲率现场记录 |
 | 亲自测试、边做边展示 | 瑶瑶个人实验；蜗牛公开造产品；DBS元方法 |
-| 普通人AI实操、快速做出成品 | 生姜成品先行保姆级实操 |
-| 某个岗位如何使用AI、企业培训场景 | 生姜职业工作流场景演示；曲率企业服务现场记录 |
-| 多个Skill或工具怎样进入同一流程 | 生姜Skill组合与流程清单；瑶瑶业务流程展示 |
 | 权威教学、系统课程 | 编导权威证明与系统教学 |
 | 热点引入后重构本质 | DD热点焦虑；蜗牛热点借题 |
 | 多方案取舍、按人群分层 | DD决策地图；李守洲版本答案 |
-| 流量、干货、专业与获客的冲突 | 经纬强结论与商业机制反转 |
-| 现场改稿、客户沟通、直播诊断 | 经纬现场诊断与改稿示范；瑶瑶客户诊断复盘 |
-| 品牌或行业事件迁移到经营判断 | 经纬外部案例迁移到获客；李守洲无关现象迁移 |
-| 创业过程、业务转型与方法论来路 | 经纬创业路径与方法演化复盘；编导自身账号复盘 |
 
 ## Ranking rules
 
@@ -59,3 +52,4 @@ Never downgrade the routing response into a questionnaire. Recommend provisional
 - Gate 2 starts only after `选1/选2/选3` or an unambiguous equivalent.
 - Gate 3 starts only after `确认，生成逐字稿` or an equally explicit confirmation.
 - A request to revise the outline stays in Gate 2.
+

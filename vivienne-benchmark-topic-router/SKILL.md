@@ -1,5 +1,5 @@
 ---
-name: benchmark-topic-router
+name: vivienne-benchmark-topic-router
 description: Use when a user supplies a content topic or inspiration plus a content purpose and wants benchmark creator/structure matching, a short-video outline, or a spoken-word script. Trigger on `/对标选题`, “对标匹配”, “匹配博主结构”, “按这个选题选结构”, or requests to turn a topic into a script through a benchmark style.
 ---
 
@@ -13,7 +13,7 @@ Route a topic to the most suitable content structures, then separate selection, 
 2. Read `references/creator-index.md` to shortlist creators and cards.
 3. During Top 3 routing, read only the shortlisted structure cards.
 4. After the user selects an option, read that card and its creator's `expression-guide.md` completely.
-5. Do not load all 43 cards unless the request genuinely requires a full-library audit.
+5. Do not load all 34 cards unless the request genuinely requires a full-library audit.
 
 ## Accept input
 
