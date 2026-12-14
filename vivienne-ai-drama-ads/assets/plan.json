@@ -1,0 +1,58 @@
+{
+  "fps": 30,
+  "size": [
+    1280,
+    720
+  ],
+  "references": [
+    "analysis/reference.mp4"
+  ],
+  "shots": [
+    {
+      "file": "clips/dawn.mp4",
+      "origin": "generated",
+      "frames": 42,
+      "in": 0.1,
+      "take": 1.8,
+      "action": "停电，面包师端着生日蛋糕愣住，蜡烛还没点。"
+    },
+    {
+      "file": "clips/light.mp4",
+      "origin": "generated",
+      "frames": 63,
+      "take": 2.1,
+      "action": "孩子按亮露营灯，暖光照亮蛋糕，大家开始唱歌。"
+    },
+    {
+      "file": "brand/card.png",
+      "origin": "owned",
+      "poster": true,
+      "frames": 60,
+      "zoom": 1.025,
+      "action": "灯光衔接到海报，轻缓退回全图。"
+    }
+  ],
+  "audio": [
+    {
+      "file": "sound/bed.wav",
+      "origin": "licensed",
+      "at": 0,
+      "frames": 165,
+      "db": -16
+    },
+    {
+      "file": "sound/line.wav",
+      "origin": "generated",
+      "at": 46,
+      "frames": 50,
+      "db": -2
+    }
+  ],
+  "captions": [
+    [
+      46,
+      96,
+      "今天我来点灯！"
+    ]
+  ]
+}
