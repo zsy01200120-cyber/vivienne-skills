@@ -1,0 +1,4 @@
+interface:
+  display_name: "原片产品替换"
+  short_description: "保留原片动作、剪辑与原声，局部更换产品或包装，匹配遮挡与光影"
+  default_prompt: "用 $vivienne-video-product-replace 把原片指定镜头的产品换成我给的包装，其他内容保持不变。"
