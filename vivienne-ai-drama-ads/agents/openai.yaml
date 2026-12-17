@@ -1,4 +1,4 @@
 interface:
   display_name: "AI 剧情广告导演"
-  short_description: "拆解对标节奏，改编产品剧情，编排分镜、剪辑、配音与动态落版"
-  default_prompt: "用 $vivienne-ai-drama-ads 将参考视频的反转结构改编为产品广告，先交带时间码的制作脚本。"
+  short_description: "拆解对标、锁定角色、试剪有声剧情广告，支持单句补录与完整交付"
+  default_prompt: "用 $vivienne-ai-drama-ads 把对标短片改成产品剧情广告，先交分镜和能逐段使用的有声提示词。"

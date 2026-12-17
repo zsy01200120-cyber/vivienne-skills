@@ -192,15 +192,16 @@ def beat_candidates(samples):
     return [round(6000/n,1) for n in sorted(peaks,key=scores.get,reverse=True)[:3]]
 
 
-def rhythm(movie):
+def rhythm(movie, seconds=60):
+    integer(seconds, 1, 600)
     info = probe(movie)
     base = ["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-protocol_whitelist",
-            "file", "-i", str(movie.resolve()), "-t", "60"]
+            "file", "-i", str(movie.resolve()), "-t", str(seconds)]
     scan = subprocess.run(base+["-an", "-vf", "scale=320:-2,select=gt(scene\\,0.32),showinfo",
                                 "-f", "null", "-"], stderr=subprocess.PIPE,
                           check=True, text=True).stderr
     cuts = [round(float(t),3) for t in re.findall(r"pts_time:\s*([0-9.e+-]+)",scan)
-            if float(t) <= 60]
+            if float(t) <= seconds]
     tempo = []
     if any(s["codec_type"] == "audio" for s in info["streams"]):
         pcm = subprocess.check_output(base+["-v", "error", "-vn", "-af", "lowpass=f=160",
@@ -258,10 +259,13 @@ def main():
     parser.add_argument("mode", choices=["plan", "check", "dry", "render", "qc", "rhythm"])
     parser.add_argument("source", type=Path)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--seconds", type=int, help="rhythm 分析时长，默认 60 秒，最多 600 秒")
     args = parser.parse_args()
+    if args.seconds is not None and args.mode != "rhythm":
+        parser.error("--seconds 仅用于 rhythm")
     source = args.source.resolve(strict=True)
     if args.mode == "rhythm":
-        return rhythm(source)
+        return rhythm(source, 60 if args.seconds is None else args.seconds)
     if args.mode == "qc":
         return quality(source)
     plan = json.loads(source.read_text(encoding="utf-8"))
